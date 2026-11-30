@@ -5,4 +5,4 @@
 
 Watch the full demonstration of AI Game Master – The Tideglass Signal below:
 
-[Watch the Demo Video on Google Drive](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
+[Watch the Demo Video on Google Drive](https://streamable.com/x2bji8)
