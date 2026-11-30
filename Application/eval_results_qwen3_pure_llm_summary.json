@@ -1,0 +1,46 @@
+{
+  "report_type": "console_summary_transcription",
+  "raw_case_level_report_included": false,
+  "source_note": "Metrics transcribed from the candidate's pasted terminal output for the 2026-11-30 real Qwen3:1.7B evaluation. This is a summary, not the original eval_results_qwen3.json file. Copy the original candidate-machine JSON into this folder if available.",
+  "run_date": "2026-11-30",
+  "model": "qwen3:1.7b",
+  "mock_mode": false,
+  "parser_mode": "pure_llm_qwen_parser_before_hybrid_fast_path",
+  "hardware": "Intel Core i3, 8 GB RAM, CPU-only",
+  "sample_turns": 63,
+  "action_accuracy": 0.6508,
+  "action_matches": 41,
+  "state_match": 0.5238,
+  "state_matches": 33,
+  "rule_violations": 0,
+  "walkthrough_won": false,
+  "rejection_counts": {
+    "no_exit": 4,
+    "npc_not_here": 1,
+    "shopkeeper_not_here": 3,
+    "item_not_here": 6,
+    "item_not_in_inventory": 6,
+    "item_wrong_location": 2,
+    "unknown_item": 1,
+    "item_not_usable_here": 1
+  },
+  "checks": {
+    "zero_rule_violations": true,
+    "walkthrough_reaches_win": false,
+    "action_accuracy_at_least_90_percent": false,
+    "p90_turn_latency_under_30_seconds": true
+  },
+  "passed": false,
+  "latency_s": {
+    "p50": 14.627,
+    "p90": 16.387,
+    "early_avg": 16.475,
+    "late_avg": 14.244
+  },
+  "notes": [
+    "This was a real local Qwen3:1.7B run with mock_mode=false.",
+    "Zero rule violations and the p90 latency target passed.",
+    "The action accuracy threshold and winning walkthrough target failed.",
+    "These are pure-Qwen parser results and must not be represented as hybrid parser results."
+  ]
+}

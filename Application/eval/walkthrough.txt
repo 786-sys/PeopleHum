@@ -1,0 +1,16 @@
+# Winning walkthrough for The Tideglass Signal
+take the spark case
+go east
+go south
+buy the iron key
+go north
+go east
+use the iron key on north door
+go north
+take the brass key
+use the brass key on north door
+go north
+go east
+take the beacon core
+go north
+use the spark case

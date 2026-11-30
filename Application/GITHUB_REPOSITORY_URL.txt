@@ -1,0 +1,2 @@
+REPLACE THIS LINE WITH THE ACTUAL GITHUB REPOSITORY URL BEFORE SUBMISSION.
+No origin remote was configured in the local Git repository at packaging time.

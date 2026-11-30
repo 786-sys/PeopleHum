@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Game Master</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A TEXT ADVENTURE</p>
+        <h1>AI Game Master</h1>
+      </div>
+      <div class="top-actions">
+        <span id="mode-pill" class="pill">Checking engine…</span>
+        <button id="new-game" class="button button-secondary">New game</button>
+        <button id="save-game" class="button button-secondary">Save</button>
+        <button id="load-game" class="button button-secondary">Load</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="story-card">
+        <div class="card-heading">
+          <div><p class="eyebrow">YOUR ADVENTURE</p><h2>Story</h2></div>
+          <span id="status-pill" class="pill pill-playing">Not started</span>
+        </div>
+        <div id="story" class="story" aria-live="polite">
+          <article class="story-entry system-entry">
+            <p>Welcome, adventurer. Start a new game to enter the world. Try commands such as “look around”, “take the rope”, or “go east”.</p>
+          </article>
+        </div>
+        <div id="quick-commands" class="quick-commands"><span>TRY:</span><button type="button" data-command="look around">Look around</button><button type="button" data-command="take the rope">Take the rope</button><button type="button" data-command="go east">Go east</button></div>
+        <div id="clarification" class="clarification hidden"></div>
+        <div id="retry-panel" class="clarification hidden"><span>The storyteller lost their train of thought. Try again.</span> <button id="retry-turn" class="button button-secondary" type="button">Retry</button></div>
+        <form id="command-form" class="command-form">
+          <label class="sr-only" for="command">What would you like to do?</label>
+          <input id="command" autocomplete="off" placeholder="What would you like to do? e.g. take the rope and go east" maxlength="2000" />
+          <button id="send" class="button button-primary" type="submit">Send</button>
+        </form>
+        <p class="hint">Press Enter to send. The game engine, not the AI, decides what succeeds.</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="side-card">
+          <p class="eyebrow">LIVE GAME STATE</p>
+          <h2 id="room-name">No active room</h2>
+          <p id="room-description" class="muted">Start a game to see your surroundings.</p>
+          <div class="stats">
+            <div><span>HEALTH</span><strong id="health">—</strong></div>
+            <div><span>COINS</span><strong id="coins">—</strong></div>
+            <div><span>INVENTORY</span><strong id="inventory-count">0 / 5</strong></div>
+          </div>
+          <div class="inventory-block"><h3>Carrying</h3><ul id="inventory"><li class="muted">Nothing yet</li></ul></div>
+        </section>
+
+        <section class="side-card">
+          <div class="debug-heading"><div><p class="eyebrow">DEVELOPER VIEW</p><h2>Debug panel</h2></div><label class="toggle"><input type="checkbox" id="debug-toggle" /><span></span></label></div>
+          <div id="debug-content" class="debug-content hidden"><p class="muted">The latest model and rule-engine decision will appear here.</p></div>
+        </section>
+      </aside>
+    </main>
+    <footer>AI Game Master · Local-first adventure engine</footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

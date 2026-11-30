@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.data/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.jsonl
+node_modules/
+dist/
+build/
+.DS_Store
+*.bak
+backup_qwen4b/

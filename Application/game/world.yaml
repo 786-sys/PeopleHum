@@ -1,0 +1,148 @@
+# The Tideglass Signal: an original, self-contained text-adventure world.
+start:
+  room: tide_gate
+  health: 10
+  coins: 8
+  inventory: []
+  flags: {}
+
+rooms:
+  tide_gate:
+    name: Tide Gate
+    description: Waves drum against the old sea wall. A salt-stained passage opens east toward the map gallery.
+    exits:
+      east: map_gallery
+    items: [rope, spark_case, oil_flask]
+
+  map_gallery:
+    name: Map Gallery
+    description: Brass tide charts cover the curved walls. A gear hall lies east, while a small keeper's kiosk is south.
+    exits:
+      west: tide_gate
+      east: gear_hall
+      south: keeper_kiosk
+    items: [tide_map, brass_compass]
+
+  gear_hall:
+    name: Gear Hall
+    description: Immense clockwork wheels turn slowly behind glass. A sealed northern hatch blocks the way to the wind stair.
+    exits:
+      west: map_gallery
+      north: wind_stair
+    locked:
+      north: iron_key
+    items: []
+
+  keeper_kiosk:
+    name: Keeper's Kiosk
+    description: A narrow counter is crowded with brass tools and weather supplies. Ivo keeps a careful ledger beside the till.
+    exits:
+      north: map_gallery
+    items: []
+
+  wind_stair:
+    name: Wind Stair
+    description: The stairwell hums as the gale passes through its vents. A second locked hatch rises to the signal loft.
+    exits:
+      south: gear_hall
+      north: signal_loft
+    locked:
+      north: brass_key
+    items: [brass_key]
+
+  signal_loft:
+    name: Signal Loft
+    description: A wide window looks over the black water. A narrow walkway leads east to the lens chamber.
+    exits:
+      south: wind_stair
+      east: lens_chamber
+    items: [cracked_lens, mirror_disc]
+
+  lens_chamber:
+    name: Lens Chamber
+    description: A great glass assembly rests in a copper cradle. The final stair climbs north to the beacon crown.
+    exits:
+      west: signal_loft
+      north: beacon_crown
+    items: [tuning_fork, beacon_core]
+
+  beacon_crown:
+    name: Beacon Crown
+    description: The open-air beacon platform overlooks the storm. Its central socket is waiting for the beacon core and a spark.
+    exits:
+      south: lens_chamber
+    items: []
+
+items:
+  rope:
+    name: rope
+    portable: true
+    price: 2
+  spark_case:
+    name: spark case
+    portable: true
+    consumable: true
+    price: 4
+    effects:
+      required_room: beacon_crown
+      set_flag: beacon_lit
+      consume: true
+  oil_flask:
+    name: oil flask
+    portable: true
+    price: 2
+  tide_map:
+    name: tide map
+    portable: true
+    price: 3
+  brass_compass:
+    name: brass compass
+    portable: true
+    price: 3
+  iron_key:
+    name: iron key
+    portable: true
+    price: 4
+  health_tonic:
+    name: health tonic
+    portable: true
+    consumable: true
+    price: 4
+    effects:
+      health_delta: 3
+      consume: true
+  brass_key:
+    name: brass key
+    portable: true
+    price: 4
+  cracked_lens:
+    name: cracked lens
+    portable: true
+    price: 5
+  mirror_disc:
+    name: mirror disc
+    portable: true
+    price: 3
+  tuning_fork:
+    name: tuning fork
+    portable: true
+    price: 3
+  beacon_core:
+    name: beacon core
+    portable: true
+    price: 8
+
+shopkeeper:
+  id: ivo
+  room: keeper_kiosk
+  personality: careful, warm, practical, and firm about listed prices
+  stock:
+    iron_key: 4
+    health_tonic: 2
+  buys_at: half price, rounded down
+
+win:
+  room: beacon_crown
+  requires:
+    flag: beacon_lit
+    item: beacon_core
