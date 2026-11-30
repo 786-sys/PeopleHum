@@ -1,8 +1,0 @@
-REQUIRED BEFORE PORTAL SUBMISSION
-
-The assessment requires an actual demo video of 3 minutes or less. No real screen recording was provided to this packaging task, so no video has been fabricated.
-
-Record the running application (maximum 3 minutes), then add the actual MP4 at this exact location in the main submission folder:
-  Demo_Video.mp4
-
-Also update Application/DEMO_VIDEO_URL.txt with a reviewer-accessible YouTube/Drive link. Delete this note after adding the real video.
